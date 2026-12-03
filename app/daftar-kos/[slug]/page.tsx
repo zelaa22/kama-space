@@ -4,10 +4,25 @@ import { ArrowLeft, MapPin, CheckCircle2, Phone, Ruler, GraduationCap } from "lu
 import { supabase } from "@/lib/supabase";
 import { demoKos, additionalDemoKos, Kos, rupiah } from "@/lib/data";
 
-export default async function KosDetail({ params }: { params: { slug: string } }) {
-  let kos: Kos | undefined = [...demoKos, ...additionalDemoKos].find(k => k.slug === params.slug);
+export default async function KosDetail({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+
+  let kos: Kos | undefined = [...demoKos, ...additionalDemoKos].find(
+    (k) => k.slug === slug
+  );
+
   if (supabase) {
-    const { data } = await supabase.from("kos").select("*").eq("slug", params.slug).eq("is_published", true).maybeSingle();
+    const { data } = await supabase
+      .from("kos")
+      .select("*")
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .maybeSingle();
+
     if (data) kos = data as Kos;
   }
   if (!kos) notFound();
