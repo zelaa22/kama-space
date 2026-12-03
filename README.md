@@ -67,3 +67,13 @@ Contoh data awal tersedia sebagai fallback di `lib/data.ts`. Data tersebut hanya
 - Jangan pernah menaruh `service_role` key di browser, GitHub, atau variabel yang diawali `NEXT_PUBLIC_`.
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` adalah key publik yang memang digunakan client-side; keamanan data tetap harus ditegakkan dengan RLS.
 - `.env.example` berisi placeholder, bukan kredensial aktif. Anda perlu mengisi kredensial Supabase sendiri.
+
+
+## Katalog demo lintas kota
+- Katalog Daftar Kos sekarang menggabungkan data Supabase yang sudah dipublikasikan dengan data lokal demo.
+- Tiga listing awal pada `lib/data.ts` dipertahankan. Sebanyak 27 listing contoh baru ditambahkan sebagai `DEMO` (total lokal 30 contoh).
+- Data demo tidak ditulis ke Supabase dan tidak mengubah/menghapus baris database.
+- Filter kota dibuat otomatis dari properti `city` pada data demo dan dapat dipilih melalui dropdown "Semua kota".
+- Tombol "Lihat kos lainnya" menampilkan 12 listing tambahan per klik.
+- Listing demo memiliki `phone` kosong sehingga detail tidak menampilkan nomor pemilik palsu; ganti dengan data terverifikasi sebelum digunakan sebagai listing nyata.
+- Foto demo memakai URL foto contoh dari Unsplash dan perlu diganti dengan foto properti yang benar sebelum publikasi komersial.
