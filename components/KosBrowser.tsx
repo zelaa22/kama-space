@@ -76,7 +76,6 @@ export default function KosBrowser({ items }: { items: Kos[] }) {
       <div className="kos-grid">{visibleItems.map(k=><KosCard key={k.id} kos={k}/>)}</div>
       {visibleCount < filtered.length && <div className="load-more-wrap"><button className="btn btn-secondary load-more-btn" onClick={()=>setVisibleCount(n=>n+PAGE_SIZE)}>Lihat {Math.min(PAGE_SIZE, filtered.length-visibleCount)} kos lainnya <ChevronDown size={17}/></button></div>}
     </> : <div className="empty-state glass"><h3>Belum ada kos yang cocok</h3><p>Coba ubah kota, kata kunci, atau filter pencarianmu.</p><button className="btn btn-secondary" onClick={resetFilters}>Reset filter</button></div>}
-    <p className="demo-disclaimer">Listing bertanda <b>DEMO</b> adalah data  untuk pratinjau. Informasi harga, alamat, fasilitas, dan ketersediaannya bukan penawaran kos nyata.</p>
   </div>;
 }
 
